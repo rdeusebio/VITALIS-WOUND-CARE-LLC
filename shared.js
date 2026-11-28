@@ -137,12 +137,15 @@ document.addEventListener('keydown', function(e) {
           }
         });
       }, {
-        rootMargin: '0px 0px -40px 0px',
-        threshold: 0.12
+        rootMargin: '0px 0px -20px 0px',
+        threshold: 0.02
       });
 
       reveals.forEach(function(el) {
         observer.observe(el);
+      });
+      document.querySelectorAll('.approach-grid .approach-step').forEach(function(stepEl) {
+        observer.observe(stepEl);
       });
     } else {
       reveals.forEach(function(el) {
@@ -193,6 +196,12 @@ document.addEventListener('keydown', function(e) {
       spySections.forEach(function(sec) {
         spyObserver.observe(sec);
       });
+
+      window.addEventListener('scroll', function() {
+        if (window.scrollY < 240) {
+          spyLinks.forEach(function(l) { l.classList.remove('is-active'); });
+        }
+      }, { passive: true });
     }
   }
 
