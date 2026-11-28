@@ -6,31 +6,38 @@
 ---
 
 ## 🌟 Overview
-Vitalis Wound Care LLC is dedicated to providing compassionate, hospital-grade in-home wound management, pain control, and advanced tissue therapies. This repository hosts the official landing page and client consultation scheduling interface.
+Vitalis Wound Care LLC is dedicated to providing compassionate, hospital-grade in-home wound management, pain control, and advanced tissue therapies. This repository hosts the official landing page and dedicated consultation booking interface.
 
 ## ✨ Features
-- **Modern Responsive Design**: Clean healthcare interface built with vanilla HTML5, CSS3, and JavaScript (no heavy runtime dependencies).
-- **Interactive Booking Flow**: Modal-based scheduling system with customizable dates, time slots, and quick email dispatch.
+- **Modern Responsive Design**: Mobile-first interface built with vanilla HTML5, CSS3, and JavaScript (zero runtime dependencies), featuring bottom-sheet modals, a slide-out mobile drawer, and a floating quick-action bar.
+- **Dedicated Booking Page (`book.html`)**: 2-column scheduling workspace with upcoming Mon–Sat date picker, time slot pills, live visit preview, required patient intake (DOB, insurance provider, member ID, `"Other"` specify fields), clipboard copy fallback, and `mailto:` dispatch.
 - **Service Highlights**:
   - Chronic Wound Management (debridement, bioengineered skin substitutes, Wound VAC)
   - Pain Management Strategies
   - Clinical Assessment & Documentation
-- **Direct Clinic Contact**: Direct telephone and email dispatch links.
-- **Custom Brand Favicon**: SVG & embedded data URI icon for dark and light browser tabs.
+- **Direct Clinic Contact**: Clickable telephone (`773-961-7571`) and email (`admin@vitaliswoundcare.com`) links.
+- **SEO & Accessibility**: Local `MedicalBusiness` JSON-LD schema, OpenGraph metadata, keyboard focus trapping, `:focus-visible` states, and custom SVG/PNG touch icons.
 
 ## 📁 Repository Structure
 ```
 vitalis/
-├── index.html          # Main website entry point
-├── favicon.svg         # High-resolution brand favicon
-├── .gitignore          # Git exclusion rules
-├── README.md           # Project documentation
+├── index.html              # Main landing page entry point
+├── book.html               # Dedicated home visit booking page
+├── styles.css              # Shared design system and responsive styles
+├── shared.js               # Shared navigation, modal focus, and scroll reveal logic
+├── favicon.svg             # High-resolution vector brand favicon
+├── apple-touch-icon.png    # 180x180 iOS home screen icon
+├── robots.txt              # Search crawler directives
+├── sitemap.xml             # Sitemap for landing and booking pages
+├── .gitignore              # Git exclusion rules
+├── README.md               # Project documentation
 └── img/
-    ├── hero.png        # Hero section background and origami heart graphic
-    ├── chronic.jpg     # Chronic wound care clinician photograph
-    ├── pain.jpg        # Pain management care photograph
-    ├── docu.jpg        # Clinical documentation review photograph
-    └── favicon.svg     # Secondary favicon reference
+    ├── hero.jpg            # Optimized hero background and origami heart graphic
+    ├── chronic.jpg         # Chronic wound care clinician photograph
+    ├── pain.jpg            # Pain management care photograph
+    ├── docu.jpg            # Clinical documentation review photograph
+    ├── about-team.jpg      # Mobile clinical care team photograph
+    └── about-care.jpg      # Bedside patient reassurance photograph
 ```
 
 ## 🚀 Quick Start / Deployment
