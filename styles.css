@@ -183,6 +183,8 @@ header.site-header-bar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   margin-left: 6px;
   box-shadow: 0 4px 12px rgba(217, 31, 46, 0.35);
