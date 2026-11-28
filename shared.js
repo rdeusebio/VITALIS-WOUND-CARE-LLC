@@ -86,7 +86,9 @@ function toggleMobileMenu() {
 
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    ['approachModal'].forEach(closeModal);
+    document.querySelectorAll('.modal-overlay.active').forEach(function(m) {
+      if (m.id) closeModal(m.id);
+    });
     var drawer = document.getElementById('mobileDrawer');
     if (drawer && drawer.classList.contains('active')) {
       toggleMobileMenu();
@@ -123,18 +125,7 @@ document.addEventListener('keydown', function(e) {
     }, { passive: true });
   }
 
-  // Open ?modal=approach when linked from subpages
-  if (window.location && window.location.search) {
-    var params = new URLSearchParams(window.location.search);
-    var modalParam = params.get('modal');
-    if (modalParam === 'approach') {
-      openModal('approachModal');
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-      }
-    }
-  }
-
+  // Reveal animations
   var reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
     if ('IntersectionObserver' in window) {
@@ -169,5 +160,60 @@ document.addEventListener('keydown', function(e) {
       setTimeout(revealHero, 100);
     });
     setTimeout(revealHero, 300);
+  }
+
+  // Scroll-Spy for top pill navigation links (#services, #approach, #about, #faq)
+  var spyLinks = document.querySelectorAll('.pill-nav a.nav-link[href^="#"]');
+  if (spyLinks.length && 'IntersectionObserver' in window) {
+    var linkById = {};
+    var spySections = [];
+    spyLinks.forEach(function(link) {
+      var targetId = link.getAttribute('href').slice(1);
+      var sec = document.getElementById(targetId);
+      if (sec) {
+        linkById[targetId] = link;
+        spySections.push(sec);
+      }
+    });
+
+    if (spySections.length) {
+      var spyObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            spyLinks.forEach(function(l) { l.classList.remove('is-active'); });
+            var activeLink = linkById[entry.target.id];
+            if (activeLink) activeLink.classList.add('is-active');
+          }
+        });
+      }, {
+        rootMargin: '-32% 0px -52% 0px',
+        threshold: 0
+      });
+
+      spySections.forEach(function(sec) {
+        spyObserver.observe(sec);
+      });
+    }
+  }
+
+  // FAQ Accordion
+  var faqItems = document.querySelectorAll('.faq-item');
+  if (faqItems.length) {
+    faqItems.forEach(function(item) {
+      var btn = item.querySelector('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', function() {
+        var willOpen = !item.classList.contains('is-open');
+        faqItems.forEach(function(other) {
+          other.classList.remove('is-open');
+          var otherBtn = other.querySelector('.faq-trigger');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
   }
 })();

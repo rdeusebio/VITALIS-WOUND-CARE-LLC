@@ -156,19 +156,25 @@ header.site-header-bar {
 .nav-link {
   background: transparent;
   border: none;
+  border-radius: 9999px;
   color: #FFFFFF;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 500;
   padding: 8px 12px;
   cursor: pointer;
-  opacity: 0.92;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .nav-link:hover {
   opacity: 1;
   transform: translateY(-1px);
+}
+
+.nav-link.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 1;
 }
 
 .nav-cta {
@@ -331,9 +337,93 @@ header.site-header-bar {
   box-shadow: 0 8px 22px rgba(11, 27, 107, 0.2);
 }
 
+/* ---------------- INSURANCE TRUST STRIP ---------------- */
+.insurance-section {
+  padding: 26px 0 0;
+}
+
+.insurance-bar {
+  background: #FFFFFF;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 20px 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.insurance-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.insurance-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #EBF5EE;
+  color: #16A34A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.insurance-title {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy-primary);
+  line-height: 1.2;
+}
+
+.insurance-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.insurance-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.insurance-pill {
+  background: #F4F7FC;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.insurance-pill.more {
+  background: var(--badge-tint);
+  border-color: rgba(11, 27, 107, 0.15);
+  color: var(--navy-primary);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.insurance-pill.more:hover {
+  background: #E2ECFC;
+  transform: translateY(-1px);
+}
+
 /* ---------------- "WHAT WE DO" SECTION ---------------- */
 .services-section {
-  padding: 56px 0 36px;
+  padding: 36px 0 36px;
 }
 
 .services-wrapper-card {
@@ -629,6 +719,163 @@ header.site-header-bar {
   gap: 12px;
 }
 
+/* ---------------- ON-PAGE APPROACH SECTION ---------------- */
+.approach-section {
+  padding: 0 0 36px;
+}
+
+.approach-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--card-border);
+  border-radius: 36px;
+  padding: 52px 44px;
+  box-shadow: var(--shadow-sm);
+}
+
+.approach-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.approach-grid::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: calc(16.66% + 14px);
+  right: calc(16.66% + 14px);
+  height: 0;
+  border-top: 2px dashed rgba(11, 27, 107, 0.22);
+  z-index: 0;
+}
+
+.approach-grid .approach-step {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  justify-items: center;
+  height: 100%;
+}
+
+.approach-grid .approach-node {
+  margin-top: 0;
+}
+
+.approach-grid .approach-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.approach-grid .approach-tags {
+  margin-top: auto;
+}
+
+.approach-grid.is-revealed .approach-step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.approach-grid.is-revealed .approach-step:nth-child(1) { transition-delay: 0.08s; }
+.approach-grid.is-revealed .approach-step:nth-child(2) { transition-delay: 0.18s; }
+.approach-grid.is-revealed .approach-step:nth-child(3) { transition-delay: 0.28s; }
+
+/* ---------------- FAQ SECTION ---------------- */
+.faq-section {
+  padding: 0 0 32px;
+}
+
+.faq-wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--card-border);
+  border-radius: 36px;
+  padding: 50px 44px;
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: #F9FBFF;
+  border: 1.5px solid var(--card-border);
+  border-radius: 18px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  overflow: hidden;
+}
+
+.faq-item.is-open {
+  background: #FFFFFF;
+  border-color: rgba(11, 27, 107, 0.2);
+  box-shadow: 0 10px 26px rgba(11, 27, 107, 0.06);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.35;
+}
+
+.faq-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #EAF0FB;
+  color: var(--navy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  transform: rotate(180deg);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel-inner p {
+  padding: 0 22px 18px;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--lead-color);
+}
+
 /* ---------------- CTA BANNER ---------------- */
 .cta-section {
   padding: 16px 0 24px;
@@ -685,41 +932,87 @@ header.site-header-bar {
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
 }
 
-/* ---------------- FOOTER ---------------- */
+/* ---------------- MULTI-COLUMN FOOTER ---------------- */
 .site-footer {
-  padding: 16px 0 40px;
+  padding: 44px 0 36px;
   border-top: 1px solid var(--line);
-  margin-top: 16px;
+  margin-top: 24px;
+  background: #FFFFFF;
 }
 
-.footer-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  color: var(--muted);
-  flex-wrap: wrap;
-  gap: 16px;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr;
+  gap: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
 .footer-brand {
-  font-weight: 700;
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
   color: var(--navy-primary);
-  margin-right: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: var(--lead-color);
+  line-height: 1.6;
+  max-width: 34ch;
+  margin-bottom: 12px;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.footer-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy-primary);
+  margin-bottom: 12px;
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.footer-nav-list a {
+  color: var(--lead-color);
+  transition: color 0.18s ease;
+}
+
+.footer-nav-list a:hover {
+  color: var(--navy-primary);
 }
 
 .footer-contact {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--lead-color);
 }
 
 .footer-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--lead-color);
+  font-weight: 500;
   transition: color 0.18s ease;
 }
 
@@ -729,6 +1022,18 @@ header.site-header-bar {
 
 .footer-link svg {
   color: var(--red-accent);
+  flex-shrink: 0;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 /* ---------------- MODAL SYSTEM ---------------- */
@@ -1103,11 +1408,39 @@ header.site-header-bar {
 }
 
 .form-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 6px;
+}
+
+.field-check {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #16A34A;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.form-group.is-valid .field-check,
+.conditional-field.is-valid .field-check {
+  display: inline-flex;
+  animation: confirmPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.form-group.is-valid .form-input,
+.form-group.is-valid .form-select,
+.conditional-field.is-valid .form-input {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: #FAFFFC;
 }
 
 .form-input, .form-select, .form-textarea {
@@ -2045,6 +2378,36 @@ a.support-link-row:hover {
 }
 
 @media (max-width: 940px) {
+  .insurance-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .insurance-pills {
+    justify-content: flex-start;
+  }
+  .approach-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .approach-grid::before {
+    top: 32px;
+    bottom: 32px;
+    left: 19px;
+    right: auto;
+    width: 0;
+    height: auto;
+    border-top: none;
+    border-left: 2px dashed rgba(11, 27, 107, 0.22);
+  }
+  .approach-grid .approach-step {
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto;
+    justify-items: stretch;
+    height: auto;
+  }
+  .approach-grid .approach-node {
+    margin-top: 16px;
+  }
   .about-grid {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -2128,6 +2491,10 @@ a.support-link-row:hover {
   }
   .service-image-panel {
     min-height: 230px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
   .cta-banner {
     flex-direction: column;
@@ -2382,6 +2749,10 @@ a.support-link-row:hover {
   .cta-section {
     padding: 10px 0 16px;
   }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .cta-banner {
     padding: 28px 18px;
     border-radius: 22px;
@@ -2520,10 +2891,41 @@ a.support-link-row:hover {
     font-size: 16px;
     padding: 12px 14px;
   }
-  .approach-timeline::before {
+  .approach-wrapper,
+  .faq-wrapper {
+    padding: 26px 14px 22px;
+    border-radius: 26px;
+  }
+  .approach-section,
+  .faq-section {
+    padding: 0 0 20px;
+  }
+  .insurance-section {
+    padding: 18px 0 0;
+  }
+  .insurance-bar {
+    padding: 16px 14px;
+    border-radius: 20px;
+    gap: 14px;
+  }
+  .insurance-pill {
+    font-size: 12px;
+    padding: 5px 11px;
+  }
+  .faq-trigger {
+    padding: 15px 16px;
+    font-size: 14.5px;
+  }
+  .faq-panel-inner p {
+    padding: 0 16px 16px;
+    font-size: 14px;
+  }
+  .approach-timeline::before,
+  .approach-grid::before {
     left: 16px;
   }
-  .approach-step {
+  .approach-step,
+  .approach-grid .approach-step {
     grid-template-columns: 34px 1fr;
     gap: 11px;
   }
@@ -2564,10 +2966,12 @@ a.support-link-row:hover {
     gap: 8px;
     align-items: center;
   }
-  .footer-content {
+  .site-footer {
+    padding-top: 30px;
+  }
+  .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
   }
 }
 
@@ -2632,7 +3036,15 @@ a.support-link-row:hover {
     transform: none !important;
     transition: none !important;
   }
-  .pulse-heart, .conditional-field {
+  .pulse-heart,
+  .conditional-field,
+  .field-check {
     animation: none !important;
+  }
+  .faq-panel,
+  .faq-icon,
+  .nav-link,
+  .insurance-pill {
+    transition: none !important;
   }
 }
