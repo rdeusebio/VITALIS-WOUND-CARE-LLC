@@ -1657,8 +1657,8 @@ header.site-header-bar {
 
 /* ---- Dedicated Booking Page Layout (book.html) ---- */
 .book-page-hero {
-  background: linear-gradient(135deg, var(--navy-primary) 0%, #132794 55%, #1A3BC7 100%);
-  padding: 46px 0 88px;
+  background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy-primary) 58%, #112687 100%);
+  padding: 44px 0 88px;
   color: #FFFFFF;
   position: relative;
   overflow: hidden;
@@ -1667,11 +1667,11 @@ header.site-header-bar {
 .book-page-hero::before {
   content: '';
   position: absolute;
-  top: -35%;
-  right: -8%;
-  width: 440px;
-  height: 440px;
-  background: radial-gradient(circle, rgba(217, 31, 46, 0.2) 0%, transparent 70%);
+  top: -40%;
+  right: -6%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.14) 0%, transparent 68%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1680,10 +1680,10 @@ header.site-header-bar {
   content: '';
   position: absolute;
   bottom: -45%;
-  left: -6%;
-  width: 340px;
-  height: 340px;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, transparent 70%);
+  left: -8%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 68%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -1691,7 +1691,10 @@ header.site-header-bar {
 .book-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 700px;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .back-home-link {
@@ -3622,14 +3625,6 @@ a.support-link-row:hover {
   color: #FF8A94;
 }
 
-.book-hero-inner {
-  max-width: 780px;
-}
-
-.book-page-hero {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='96' viewBox='0 0 540 96'%3E%3Cpath d='M0 48H190l16-30 24 62 18-42 12 10H540' fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6% bottom 34px/540px 96px, linear-gradient(135deg, var(--navy-primary) 0%, #132794 55%, #1A3BC7 100%);
-}
-
 .book-facts {
   display: flex;
   flex-wrap: wrap;
@@ -3803,7 +3798,6 @@ a.support-link-row:hover {
 
   .book-page-hero {
     padding: 26px 0 64px;
-    background: linear-gradient(135deg, var(--navy-primary) 0%, #132794 55%, #1A3BC7 100%);
   }
 
   .book-facts {
