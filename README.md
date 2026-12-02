@@ -1,7 +1,7 @@
 # Vitalis Wound Care LLC
 
 > **Healing that stays close to home.**  
-> Specialized mobile wound care with compassionate clinical support across Chicago, Illinois, and surrounding communities.
+> Specialized mobile wound care with compassionate clinical support across Illinois, Nevada, and Florida.
 
 ---
 
