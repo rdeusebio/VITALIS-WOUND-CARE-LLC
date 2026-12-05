@@ -236,20 +236,6 @@
           <h1 class="book-page-title">Your healing journey starts here</h1>
           <p class="book-page-subtitle">Schedule a compassionate in-home consultation at a day and time that suits you.
             No travel, no waiting rooms — just hospital-grade care at home.</p>
-          <div class="book-facts">
-            <span class="book-fact">
-              <svg class="ic" aria-hidden="true"><use href="#i-clock" /></svg>
-              Mon–Sat, 9 AM–5 PM
-            </span>
-            <span class="book-fact">
-              <svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>
-              Confirmation within 24 hrs
-            </span>
-            <span class="book-fact">
-              <svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>
-              Eligibility verified first
-            </span>
-          </div>
         </div>
       </div>
     </section>
@@ -387,12 +373,17 @@
                             <polyline points="20 6 9 17 4 12" />
                           </svg></span></label>
                       <input class="form-input" id="patientPhone" type="tel" placeholder="(773) 555-0199"
-                        autocomplete="tel" maxlength="14">
+                        autocomplete="tel" maxlength="14" required>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="patientEmail">Email (optional)</label>
+                      <label class="form-label" for="patientEmail"><span class="form-label-text">Email address <span
+                            class="required-star">*</span></span><span class="field-check" aria-hidden="true"><svg
+                            width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg></span></label>
                       <input class="form-input" id="patientEmail" type="email" placeholder="jane@example.com"
-                        autocomplete="email">
+                        autocomplete="email" required>
                     </div>
                   </div>
 
@@ -984,6 +975,10 @@
         return !isNaN(dobDate.getTime()) && dobDate < today && (today.getFullYear() - dobDate.getFullYear()) <= 120;
       }
 
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
+      }
+
       function bindLiveValidation(fieldId, validator) {
         var el = document.getElementById(fieldId);
         if (!el) return;
@@ -1005,6 +1000,7 @@
       bindLiveValidation("patientName", function (v) { return v.trim().length >= 2; });
       bindLiveValidation("patientDOB", isValidDob);
       bindLiveValidation("patientPhone", function (v) { return v.replace(/\D/g, "").length >= 10; });
+      bindLiveValidation("patientEmail", isValidEmail);
       bindLiveValidation("patientState", function (v) { return v !== ""; });
       bindLiveValidation("patientAddress", function (v) { return v.trim().length >= 5; });
       bindLiveValidation("hhAgencyName", function (v) { return v.trim().length >= 2; });
@@ -1108,13 +1104,14 @@
           var name = document.getElementById("patientName").value.trim();
           var phone = document.getElementById("patientPhone").value.trim();
           var dob = document.getElementById("patientDOB").value;
-          var email = document.getElementById("patientEmail").value.trim() || "Not provided";
+          var email = document.getElementById("patientEmail").value.trim();
           var state = document.getElementById("patientState").value;
           var address = document.getElementById("patientAddress").value.trim();
           var hhAgency = document.getElementById("hhAgencyName").value.trim();
           var hhContact = document.getElementById("hhContactName").value.trim();
           var hhPhone = document.getElementById("hhPhone").value.trim();
-          var hhEmail = document.getElementById("hhEmail").value.trim() || "Not provided";
+          var hhEmailRaw = document.getElementById("hhEmail").value.trim();
+          var hhEmail = hhEmailRaw || "Not provided";
           var hhNotes = document.getElementById("hhNotes").value.trim() || "None";
           var insurance = document.getElementById("patientInsurance").value;
           var insuranceOther = document.getElementById("patientInsuranceOther").value.trim();
@@ -1135,9 +1132,28 @@
             return;
           }
 
+          if (!name) {
+            errorEl.textContent = "Please enter your full name.";
+            document.getElementById("patientName").focus();
+            return;
+          }
+
           var digits = phone.replace(/\D/g, "");
-          if (!name || digits.length < 10 || !state || !address) {
-            errorEl.textContent = "Please provide your full name, 10-digit phone number, service state, and home address.";
+          if (digits.length < 10) {
+            errorEl.textContent = "Please enter a valid 10-digit phone number.";
+            document.getElementById("patientPhone").focus();
+            return;
+          }
+
+          if (!isValidEmail(email)) {
+            errorEl.textContent = "Please enter a valid email address.";
+            document.getElementById("patientEmail").focus();
+            return;
+          }
+
+          if (!state || !address) {
+            errorEl.textContent = "Please select your service state and enter your home address.";
+            document.getElementById(state ? "patientAddress" : "patientState").focus();
             return;
           }
 
@@ -1145,6 +1161,11 @@
             var hhDigits = hhPhone.replace(/\D/g, "");
             if (!hhAgency || !hhContact || hhDigits.length < 10) {
               errorEl.textContent = "Please complete the Home Health agency name, coordinator name, and 10-digit phone/fax.";
+              return;
+            }
+            if (hhEmailRaw && !isValidEmail(hhEmailRaw)) {
+              errorEl.textContent = "Please enter a valid Home Health email address.";
+              document.getElementById("hhEmail").focus();
               return;
             }
           }
@@ -1213,6 +1234,7 @@
             <div class="summary-row"><span class="summary-label">Patient:</span><span class="summary-val">${escapeHTML(name)}</span></div>
             <div class="summary-row"><span class="summary-label">Date of Birth:</span><span class="summary-val">${escapeHTML(dobFormatted)}</span></div>
             <div class="summary-row"><span class="summary-label">Phone:</span><span class="summary-val">${escapeHTML(phone)}</span></div>
+            <div class="summary-row"><span class="summary-label">Email:</span><span class="summary-val">${escapeHTML(email)}</span></div>
             <div class="summary-row"><span class="summary-label">Service State:</span><span class="summary-val">${escapeHTML(state)}</span></div>
             <div class="summary-row"><span class="summary-label">Address:</span><span class="summary-val">${escapeHTML(address)}</span></div>
             ${hhSummaryHtml}
