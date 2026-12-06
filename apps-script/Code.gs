@@ -18,8 +18,9 @@
 
 var SHEET_NAME = 'Bookings';
 var SEND_EMAIL_ALERT = true;
-// Leave blank ("") to email the Sheet owner, or set e.g. "admin@vitaliswoundcare.com"
-var NOTIFY_EMAIL = '';
+var ALSO_NOTIFY_SHEET_OWNER = true;
+// Keep empty [] so only the Sheet owner (admin@vitaliswoundcare.com) receives alerts
+var EXTRA_NOTIFY_EMAILS = [];
 
 var STATUS_OPTIONS = ['New', 'Contacted', 'Scheduled', 'Completed', 'Cancelled'];
 
@@ -224,8 +225,23 @@ function safeCell_(value) {
 
 // De-identified alert keeps patient PHI (name, DOB, address, member ID) out of email.
 function sendDeidentifiedAlert_(data, rowNum) {
-  var recipient = (NOTIFY_EMAIL || Session.getEffectiveUser().getEmail() || '').trim();
-  if (!recipient) return;
+  var candidates = EXTRA_NOTIFY_EMAILS.slice();
+  if (ALSO_NOTIFY_SHEET_OWNER) {
+    var ownerEmail = Session.getEffectiveUser().getEmail();
+    if (ownerEmail) candidates.push(ownerEmail);
+  }
+
+  var seen = {};
+  var recipients = [];
+  for (var i = 0; i < candidates.length; i++) {
+    var email = String(candidates[i] || '').trim();
+    var key = email.toLowerCase();
+    if (email && !seen[key]) {
+      seen[key] = true;
+      recipients.push(email);
+    }
+  }
+  if (!recipients.length) return;
 
   var stateLabel = data.state || 'Unknown state';
   var referralLabel = data.isHHReferral ? 'Home Health (HH) Referral' : 'Patient / Family';
@@ -239,7 +255,7 @@ function sendDeidentifiedAlert_(data, rowNum) {
     'Source: ' + referralLabel + '\n\n' +
     'Please open the Google Sheet to review patient contact and insurance details.';
 
-  MailApp.sendEmail(recipient, subject, body);
+  MailApp.sendEmail(recipients.join(','), subject, body);
 }
 
 function jsonResponse_(payload) {
