@@ -376,14 +376,9 @@
                         autocomplete="tel" maxlength="14" required>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="patientEmail"><span class="form-label-text">Email address <span
-                            class="required-star">*</span></span><span class="field-check" aria-hidden="true"><svg
-                            width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg></span></label>
+                      <label class="form-label" for="patientEmail">Email (optional)</label>
                       <input class="form-input" id="patientEmail" type="email" placeholder="jane@example.com"
-                        autocomplete="email" required>
+                        autocomplete="email">
                     </div>
                   </div>
 
@@ -507,12 +502,11 @@
                   <svg class="ic" aria-hidden="true">
                     <use href="#i-calendar" />
                   </svg>
-                  Request my home visit
+                  <span id="submitBtnLabel">Request my home visit</span>
                 </button>
 
-                <p class="privacy-note">
-                  Review your summary on the next step before sending. Prefer not to send insurance details over email?
-                  Call <a href="tel:7739617571">773-961-7571</a> directly.
+                <p class="privacy-note" id="formPrivacyNote">
+                  Submit securely online or call <a href="tel:7739617571">773-961-7571</a> directly to schedule by phone.
                 </p>
 
                 <p class="cancellation-note">
@@ -552,7 +546,7 @@
                   </svg>
                 </div>
                 <h2 class="modal-title" id="bookingDoneHeading" tabindex="-1">You're one step closer to healing!</h2>
-                <p class="modal-subtitle">Here's your consultation summary. Our caring team will reach out shortly to
+                <p class="modal-subtitle" id="bookingDoneSubtitle">Here's your consultation summary. Our caring team will reach out shortly to
                   confirm everything.</p>
                 <svg class="confirm-pulse" viewBox="0 0 240 40" aria-hidden="true">
                   <path pathLength="1" d="M0 20H80l10-14 14 30 10-20 6 4H240" />
@@ -569,7 +563,7 @@
                     </svg>
                     Send via email
                   </a>
-                  <a class="btn btn-outline" href="tel:7739617571" style="flex: 1; min-width: 180px;">
+                  <a class="btn btn-outline" id="callClinicDoneBtn" href="tel:7739617571" style="flex: 1; min-width: 180px;">
                     <svg class="ic" aria-hidden="true">
                       <use href="#i-phone" />
                     </svg>
@@ -591,7 +585,7 @@
                   </a>
                 </div>
 
-                <p class="privacy-note">
+                <p class="privacy-note" id="donePrivacyNote">
                   Standard email is not encrypted. For maximum privacy, call <a href="tel:7739617571">773-961-7571</a>
                   to confirm your insurance details verbally.
                 </p>
@@ -788,6 +782,10 @@
   <script src="shared.js"></script>
   <script>
     (function () {
+      // Paste your deployed Google Apps Script Web App URL below:
+      // e.g. "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+      var BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbx6aGYslSuzH2eBN_SCJO-ve0XSKo35ctXULc4BPnPsFNcqJ3yGO5QzVO0sYrOfz0Hx/exec";
+
       var selected = { date: null, time: null };
       var weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1000,7 +998,6 @@
       bindLiveValidation("patientName", function (v) { return v.trim().length >= 2; });
       bindLiveValidation("patientDOB", isValidDob);
       bindLiveValidation("patientPhone", function (v) { return v.replace(/\D/g, "").length >= 10; });
-      bindLiveValidation("patientEmail", isValidEmail);
       bindLiveValidation("patientState", function (v) { return v !== ""; });
       bindLiveValidation("patientAddress", function (v) { return v.trim().length >= 5; });
       bindLiveValidation("hhAgencyName", function (v) { return v.trim().length >= 2; });
@@ -1099,12 +1096,94 @@
       updateLivePreview();
 
       var submitBtn = document.getElementById("submitBookingBtn");
+      var submitBtnLabel = document.getElementById("submitBtnLabel");
+
+      function setSubmittingState(busy) {
+        if (!submitBtn) return;
+        submitBtn.disabled = !!busy;
+        submitBtn.style.opacity = busy ? "0.75" : "";
+        submitBtn.style.cursor = busy ? "wait" : "";
+        if (submitBtnLabel) {
+          submitBtnLabel.textContent = busy ? "Sending your request..." : "Request my home visit";
+        }
+      }
+
+      function showConfirmationScreen(plainSummary, formattedDate, sentToSheet) {
+        var emailBtn = document.getElementById("emailRequestBtn");
+        var callDoneBtn = document.getElementById("callClinicDoneBtn");
+        var doneHeading = document.getElementById("bookingDoneHeading");
+        var doneSub = document.getElementById("bookingDoneSubtitle");
+        var donePrivacy = document.getElementById("donePrivacyNote");
+
+        if (sentToSheet) {
+          if (doneHeading) doneHeading.textContent = "Your visit request has been received!";
+          if (doneSub) doneSub.textContent = "We've logged your consultation details. Our caring team will reach out shortly to confirm your home visit.";
+          if (emailBtn) emailBtn.style.display = "none";
+          if (donePrivacy) donePrivacy.style.display = "none";
+          if (callDoneBtn) {
+            callDoneBtn.classList.remove("btn-outline");
+            callDoneBtn.classList.add("btn-navy");
+          }
+        } else {
+          var mailSubject = encodeURIComponent("Vitalis Visit Request: " + formattedDate + " (" + selected.time + ")");
+          var mailBody = encodeURIComponent(
+            "Hello Vitalis Wound Care,\n\n" +
+            "I would like to request an in-home wound care consultation with the following details:\n\n" +
+            plainSummary + "\n\n" +
+            "Thank you."
+          );
+          if (doneHeading) doneHeading.textContent = "You're one step closer to healing!";
+          if (doneSub) doneSub.textContent = "Here's your consultation summary. Our caring team will reach out shortly to confirm everything.";
+          if (emailBtn) {
+            emailBtn.style.display = "";
+            emailBtn.href = "mailto:admin@vitaliswoundcare.com?subject=" + mailSubject + "&body=" + mailBody;
+          }
+          if (donePrivacy) donePrivacy.style.display = "";
+          if (callDoneBtn) {
+            callDoneBtn.classList.remove("btn-navy");
+            callDoneBtn.classList.add("btn-outline");
+          }
+        }
+
+        document.getElementById("bookingFormSection").style.display = "none";
+        document.getElementById("bookingDoneSection").style.display = "block";
+
+        var quickBookBtn = document.querySelector('.quick-btn-book');
+        if (quickBookBtn) {
+          quickBookBtn.setAttribute('href', 'index.html');
+          var qbLabel = quickBookBtn.querySelector('.qb-label');
+          if (qbLabel) qbLabel.textContent = 'Back to home';
+        }
+
+        var copyBtn = document.getElementById("copySummaryBtn");
+        if (copyBtn) {
+          copyBtn.textContent = "Copy request summary";
+          copyBtn.onclick = function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(plainSummary).then(function () {
+                copyBtn.textContent = "✓ Copied to clipboard";
+                setTimeout(function () { copyBtn.textContent = "Copy request summary"; }, 2500);
+              });
+            }
+          };
+        }
+
+        var cardTop = document.getElementById("bookingCardTop");
+        if (cardTop) {
+          cardTop.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        if (doneHeading) {
+          doneHeading.focus({ preventScroll: true });
+        }
+      }
+
       if (submitBtn) {
         submitBtn.onclick = function () {
           var name = document.getElementById("patientName").value.trim();
           var phone = document.getElementById("patientPhone").value.trim();
           var dob = document.getElementById("patientDOB").value;
-          var email = document.getElementById("patientEmail").value.trim();
+          var emailRaw = document.getElementById("patientEmail").value.trim();
+          var email = emailRaw || "Not provided";
           var state = document.getElementById("patientState").value;
           var address = document.getElementById("patientAddress").value.trim();
           var hhAgency = document.getElementById("hhAgencyName").value.trim();
@@ -1145,8 +1224,8 @@
             return;
           }
 
-          if (!isValidEmail(email)) {
-            errorEl.textContent = "Please enter a valid email address.";
+          if (emailRaw && !isValidEmail(emailRaw)) {
+            errorEl.textContent = "Please enter a valid email address, or leave it blank.";
             document.getElementById("patientEmail").focus();
             return;
           }
@@ -1257,46 +1336,55 @@
             hhPlainText + "\n" +
             "Notes / Symptoms: " + notes;
 
-          var mailSubject = encodeURIComponent("Vitalis Visit Request: " + formattedDate + " (" + selected.time + ")");
-          var mailBody = encodeURIComponent(
-            "Hello Vitalis Wound Care,\n\n" +
-            "I would like to request an in-home wound care consultation with the following details:\n\n" +
-            plainSummary + "\n\n" +
-            "Thank you."
-          );
-
-          document.getElementById("emailRequestBtn").href = "mailto:admin@vitaliswoundcare.com?subject=" + mailSubject + "&body=" + mailBody;
-          document.getElementById("bookingFormSection").style.display = "none";
-          document.getElementById("bookingDoneSection").style.display = "block";
-
-          var quickBookBtn = document.querySelector('.quick-btn-book');
-          if (quickBookBtn) {
-            quickBookBtn.setAttribute('href', 'index.html');
-            var qbLabel = quickBookBtn.querySelector('.qb-label');
-            if (qbLabel) qbLabel.textContent = 'Back to home';
+          var endpoint = (BOOKING_ENDPOINT || "").trim();
+          if (!endpoint) {
+            showConfirmationScreen(plainSummary, formattedDate, false);
+            return;
           }
 
-          var copyBtn = document.getElementById("copySummaryBtn");
-          if (copyBtn) {
-            copyBtn.textContent = "Copy request summary";
-            copyBtn.onclick = function () {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(plainSummary).then(function () {
-                  copyBtn.textContent = "✓ Copied to clipboard";
-                  setTimeout(function () { copyBtn.textContent = "Copy request summary"; }, 2500);
-                });
+          var payload = {
+            preferredDay: formattedDate,
+            preferredTime: selected.time,
+            visitType: resolvedVisitType,
+            state: state,
+            name: name,
+            dob: dobFormatted,
+            phone: phone,
+            email: email,
+            address: address,
+            isHHReferral: isHHReferral,
+            hhAgency: hhAgency,
+            hhContact: hhContact,
+            hhPhone: hhPhone,
+            hhEmail: hhEmail,
+            hhNotes: hhNotes,
+            insurance: resolvedInsurance,
+            insuranceID: insuranceID,
+            notes: notes
+          };
+
+          setSubmittingState(true);
+          fetch(endpoint, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("Server responded with " + res.status);
+              return res.json();
+            })
+            .then(function (result) {
+              if (!result || result.ok !== true) {
+                throw new Error((result && result.error) || "Submission was not confirmed.");
               }
-            };
-          }
-
-          var cardTop = document.getElementById("bookingCardTop");
-          if (cardTop) {
-            cardTop.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          var doneHeading = document.getElementById("bookingDoneHeading");
-          if (doneHeading) {
-            doneHeading.focus({ preventScroll: true });
-          }
+              setSubmittingState(false);
+              showConfirmationScreen(plainSummary, formattedDate, true);
+            })
+            .catch(function () {
+              setSubmittingState(false);
+              errorEl.textContent = "Could not submit online right now. Please try again or call 773-961-7571.";
+            });
         };
       }
 
