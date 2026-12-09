@@ -113,7 +113,7 @@
   <!-- ================= TOP HEADER ================= -->
   <header class="site-header-bar">
     <div class="wrap nav-container">
-      <a class="logo" href="index.html" aria-label="Vitalis Wound Care LLC home">
+      <a class="logo" href="/" aria-label="Vitalis Wound Care LLC home">
         <svg width="150" height="42" viewBox="0 0 150 42" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4 18H36L41 7L48 29L53 12L58 21H64" stroke="#0B1B6B" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" />
@@ -128,11 +128,11 @@
       </a>
 
       <nav class="pill-nav" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="index.html#services" class="nav-link">Services</a>
-        <a href="index.html#approach" class="nav-link">Our approach</a>
-        <a href="index.html#about" class="nav-link">About us</a>
-        <a href="index.html#faq" class="nav-link">FAQ</a>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#services" class="nav-link">Services</a>
+        <a href="/#approach" class="nav-link">Our approach</a>
+        <a href="/#about" class="nav-link">About us</a>
+        <a href="/#faq" class="nav-link">FAQ</a>
         <a href="tel:7739617571" class="nav-cta" aria-label="Call clinic at 773-961-7571">
           Call us
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -170,31 +170,31 @@
       <button type="button" class="mobile-drawer-close" onclick="toggleMobileMenu()" aria-label="Close menu">✕</button>
     </div>
     <nav class="mobile-drawer-menu">
-      <a href="index.html" class="mobile-menu-item">
+      <a href="/" class="mobile-menu-item">
         <svg class="ic" aria-hidden="true">
           <use href="#i-home" />
         </svg>
         <span>Back to Home</span>
       </a>
-      <a href="index.html#services" class="mobile-menu-item">
+      <a href="/#services" class="mobile-menu-item">
         <svg class="ic" aria-hidden="true">
           <use href="#i-dressing" />
         </svg>
         <span>Services &amp; What We Do</span>
       </a>
-      <a href="index.html#approach" class="mobile-menu-item">
+      <a href="/#approach" class="mobile-menu-item">
         <svg class="ic" aria-hidden="true">
           <use href="#i-scope" />
         </svg>
         <span>Our Clinical Approach</span>
       </a>
-      <a href="index.html#about" class="mobile-menu-item">
+      <a href="/#about" class="mobile-menu-item">
         <svg class="ic" aria-hidden="true">
           <use href="#i-heal" />
         </svg>
         <span>About us</span>
       </a>
-      <a href="index.html#faq" class="mobile-menu-item">
+      <a href="/#faq" class="mobile-menu-item">
         <svg class="ic" aria-hidden="true">
           <use href="#i-shield" />
         </svg>
@@ -208,7 +208,7 @@
       </a>
     </nav>
     <div class="mobile-drawer-bottom">
-      <a href="index.html" class="btn btn-outline" style="width: 100%; justify-content: center;">
+      <a href="/" class="btn btn-outline" style="width: 100%; justify-content: center;">
         Return to Homepage
       </a>
     </div>
@@ -219,7 +219,7 @@
     <section class="book-page-hero">
       <div class="wrap">
         <div class="book-hero-inner">
-          <a href="index.html" class="back-home-link">
+          <a href="/" class="back-home-link">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 12H5" />
@@ -580,7 +580,7 @@
                     style="width: 100%; border: none; background: #F0F4FA; border-radius: 14px;">
                     ← Edit request details
                   </button>
-                  <a href="index.html" class="btn btn-outline" style="width: 100%; border-radius: 14px;">
+                  <a href="/" class="btn btn-outline" style="width: 100%; border-radius: 14px;">
                     Return to Vitalis homepage
                   </a>
                 </div>
@@ -726,11 +726,11 @@
         <div>
           <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#services">Services &amp; What We Do</a></li>
-            <li><a href="index.html#approach">Our Clinical Approach</a></li>
-            <li><a href="index.html#about">About Us</a></li>
-            <li><a href="index.html#faq">Patient FAQ</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#services">Services &amp; What We Do</a></li>
+            <li><a href="/#approach">Our Clinical Approach</a></li>
+            <li><a href="/#about">About Us</a></li>
+            <li><a href="/#faq">Patient FAQ</a></li>
           </ul>
         </div>
 
@@ -1150,7 +1150,7 @@
 
         var quickBookBtn = document.querySelector('.quick-btn-book');
         if (quickBookBtn) {
-          quickBookBtn.setAttribute('href', 'index.html');
+          quickBookBtn.setAttribute('href', '/');
           var qbLabel = quickBookBtn.querySelector('.qb-label');
           if (qbLabel) qbLabel.textContent = 'Back to home';
         }
